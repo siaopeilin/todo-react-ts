@@ -1,0 +1,23 @@
+name: 機能リクエスト
+description: 新しい機能や改善を提案する
+title: "[機能] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解決したい課題
+      description: どのような課題や不便を解決したいか説明してください。
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 提案する解決策
+      description: 希望する機能や改善内容を説明してください。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 検討した代替案
+      description: 他に検討した解決策があれば記載してください。
