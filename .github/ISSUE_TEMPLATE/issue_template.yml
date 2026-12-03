@@ -1,0 +1,28 @@
+name: 🤖 Copilot タスク依頼（PRタイトル自動同期）
+description: Copilot Agentに作業をアサインする専用テンプレート（PRタイトルがIssueと完全一致します）
+body:
+  - type: textarea
+    id: discussion
+    attributes:
+      label: 議論、レビューの内容
+      description: 実装内容やレビュー事項を記載してください
+
+  - type: textarea
+    id: docs
+    attributes:
+      label: 関連するドキュメントリンク
+      description: 仕様書や参考リンクがあれば記載してください
+
+  - type: textarea
+    id: comments
+    attributes:
+      label: その他コメント
+
+  - type: markdown
+    attributes:
+      value: |
+        <!-- [SYSTEM INSTRUCTION FOR COPILOT AGENT]
+        PR TITLE REQUIREMENT: When creating a Pull Request to resolve this Issue, you MUST set the Pull Request Title to be an EXACT character-for-character match of this Issue's title.
+        - Do NOT add prefixes like "Fix:", "Feat:", "[Copilot]", or "WIP:".
+        - Do NOT summarize, rephrase, or truncate the Issue title.
+        - Ensure the PR description includes "Closes #<this_issue_number>" so this Issue is automatically linked and closed upon merge. -->
