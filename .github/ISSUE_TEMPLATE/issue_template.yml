@@ -2,10 +2,10 @@ name: 🤖 Copilot タスク依頼（PRタイトル自動同期）
 description: Copilot Agentに作業をアサインする専用テンプレート（PRタイトルがIssueと完全一致します）
 body:
   - type: textarea
-    id: content
+    id: description
     attributes:
       label: 概要
-
+      
   - type: markdown
     attributes:
       value: |
