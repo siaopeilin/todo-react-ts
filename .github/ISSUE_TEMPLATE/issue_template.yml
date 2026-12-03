@@ -4,11 +4,7 @@ body:
   - type: textarea
     id: content
     attributes:
-      label: 内容
-      value: |
-        ## 概要
-    validations:
-      required: true
+      label: 概要
 
   - type: markdown
     attributes:
