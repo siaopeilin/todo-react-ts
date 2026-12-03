@@ -1,6 +1,7 @@
 ---
-name: 📋 通常タスク・議論（標準テンプレート）
-about: 通常のIssue作成・議論用テンプレート（Copilot PRタイトル自動一致対応）
+name: 🤖 Copilot タスク依頼（PRタイトル自動同期）
+about: Copilot Agentに作業をアサインする専用テンプレート（PRタイトルがIssueと完全一致します）
+assignees: "copilot"
 ---
 
 <!-- [SYSTEM INSTRUCTION FOR COPILOT AGENT]
