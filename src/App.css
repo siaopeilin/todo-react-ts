@@ -1,38 +1,194 @@
 .App {
-  text-align: center;
+  min-height: 100vh;
 }
 
-.App-logo {
-  height: 40vmin;
+.anniversary-banner {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(2rem, 7vw, 6rem);
+  color: #fffaf3;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(197 90 57 / 24%), transparent 34%),
+    linear-gradient(132deg, #171d2d 0%, #27283a 55%, #412b35 100%);
+}
+
+.anniversary-banner::before,
+.anniversary-banner::after {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgb(255 250 243 / 11%);
+  border-radius: 50%;
+  content: '';
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.anniversary-banner::before {
+  top: -25rem;
+  right: -14rem;
+  width: 58rem;
+  height: 58rem;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.anniversary-banner::after {
+  right: -8rem;
+  bottom: -34rem;
+  width: 48rem;
+  height: 48rem;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(100%, 1120px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 8vw, 8rem);
+  margin: 0 auto;
+}
+
+.anniversary-mark {
+  position: relative;
   display: flex;
+  width: min(100%, 390px);
+  aspect-ratio: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-self: center;
+  border: 1px solid rgb(255 250 243 / 45%);
+  border-radius: 50%;
+  color: #f0bf91;
 }
 
-.App-link {
-  color: #61dafb;
+.anniversary-mark::before,
+.anniversary-mark::after {
+  position: absolute;
+  border: 1px solid rgb(255 250 243 / 16%);
+  border-radius: 50%;
+  content: '';
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.anniversary-mark::before {
+  inset: 12px;
+}
+
+.anniversary-mark::after {
+  inset: -14px;
+  border-color: rgb(255 250 243 / 10%);
+}
+
+.anniversary-number {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(8rem, 20vw, 15rem);
+  font-weight: 400;
+  letter-spacing: -0.1em;
+  line-height: 0.85;
+  transform: translateX(-0.06em);
+}
+
+.anniversary-label {
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+.banner-copy {
+  max-width: 580px;
+}
+
+.banner-eyebrow {
+  margin: 0 0 2.5rem;
+  color: #f0bf91;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+}
+
+.banner-intro {
+  margin: 0 0 0.75rem;
+  color: #e6c6ab;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.12em;
+}
+
+.banner-copy h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+}
+
+.banner-description {
+  margin: 1.75rem 0 0;
+  color: rgb(255 250 243 / 76%);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  letter-spacing: 0.08em;
+  line-height: 2;
+}
+
+.banner-footer {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1120px);
+  margin: clamp(3rem, 8vh, 6rem) auto 0;
+  color: rgb(255 250 243 / 48%);
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+}
+
+.banner-footer span {
+  padding: 0 0.7rem;
+  color: #f0bf91;
+}
+
+@media (max-width: 700px) {
+  .anniversary-banner {
+    min-height: 100svh;
+    padding: 3rem 1.5rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .banner-content {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .anniversary-mark {
+    width: min(58vw, 260px);
+  }
+
+  .anniversary-number {
+    font-size: clamp(7rem, 28vw, 11rem);
+  }
+
+  .anniversary-label {
+    margin-top: 0.8rem;
+    font-size: 0.65rem;
+  }
+
+  .banner-copy {
+    text-align: center;
+  }
+
+  .banner-eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .banner-description {
+    margin-top: 1.25rem;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .banner-footer {
+    text-align: center;
   }
 }

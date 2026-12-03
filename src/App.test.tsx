@@ -2,8 +2,12 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the 10th anniversary brand movie banner', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(
+    screen.getByRole('heading', { name: '10周年ブランドムービー 公開' })
+  ).toBeInTheDocument();
+  expect(screen.getByText('おかげさまで、10周年。')).toBeInTheDocument();
+  expect(screen.getByText(/これまでの感謝と/)).toBeInTheDocument();
 });
